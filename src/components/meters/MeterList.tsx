@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils';
 import MeterForm from './MeterForm';
 
 const MeterList = () => {
-    const { meters, deleteMeter } = useIoT();
+    const { meters, deleteMeter, isLoading } = useIoT();
     const [editingMeter, setEditingMeter] = useState<Meter | null>(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
@@ -112,11 +112,22 @@ const MeterList = () => {
                         </tbody>
                     </table>
                 </div>
-                {meters.length === 0 && (
+                {isLoading ? (
+                    <div className="p-8 space-y-4">
+                        {[1, 2, 3].map((i) => (
+                            <div key={i} className="flex items-center justify-between animate-pulse">
+                                <div className="h-4 bg-muted rounded w-1/4"></div>
+                                <div className="h-4 bg-muted rounded w-1/6"></div>
+                                <div className="h-4 bg-muted rounded w-1/6"></div>
+                                <div className="h-4 bg-muted rounded w-1/6"></div>
+                            </div>
+                        ))}
+                    </div>
+                ) : meters.length === 0 ? (
                     <div className="p-8 text-center text-muted-foreground">
                         No meters found. Add one to get started.
                     </div>
-                )}
+                ) : null}
             </div>
 
             <AnimatePresence>

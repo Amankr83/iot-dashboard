@@ -93,6 +93,7 @@ interface IoTContextType {
     anomalies: Anomaly[];
     dismissAnomaly: (id: string) => void;
     isConnected: boolean;
+    isLoading: boolean;
 }
 
 const IoTContext = createContext<IoTContextType | undefined>(undefined);
@@ -103,6 +104,7 @@ export function IoTProvider({ children }: { children: React.ReactNode }) {
     const [toasts, setToasts] = useState<ToastMessage[]>([]);
     const [anomalies, setAnomalies] = useState<Anomaly[]>([]);
     const [isConnected, setIsConnected] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const { user } = useAuth();
 
     const addToast = useCallback((message: string, type: ToastType = 'info') => {
@@ -161,6 +163,7 @@ export function IoTProvider({ children }: { children: React.ReactNode }) {
     };
 
     const fetchMeters = async () => {
+        setIsLoading(true);
         try {
             const { data: metersData, error: metersError } = await supabase
                 .from('meters')
@@ -205,6 +208,8 @@ export function IoTProvider({ children }: { children: React.ReactNode }) {
         } catch (error) {
             console.error('Error fetching data:', error);
             setIsConnected(false);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -505,7 +510,8 @@ export function IoTProvider({ children }: { children: React.ReactNode }) {
             getRatesForRegion,
             anomalies,
             dismissAnomaly,
-            isConnected
+            isConnected,
+            isLoading
         }}>
             {children}
         </IoTContext.Provider>

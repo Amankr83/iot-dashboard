@@ -14,14 +14,33 @@ This guide covers how to deploy your IoT Dashboard to production using **Vercel*
 
 Vercel is optimized for Vite and React applications.
 
-1.  **Push to GitHub**:
-    *   Initialize git if you haven't: `git init`
-    *   Add files: `git add .`
-    *   Commit: `git commit -m "Ready for deploy"`
-    *   Push to a new repository on GitHub.
+### Step 1: Upload to GitHub
+**Status:** ✅ Repository initialized. ✅ Files committed.
+**Next Step:** Push to GitHub.
 
-2.  **Import to Vercel**:
-    *   Go to [Vercel Dashboard](https://vercel.com/dashboard).
+1.  **Create a Repository on GitHub**:
+    *   Go to [GitHub.com/new](https://github.com/new).
+    *   **Repository name**: `iot-dashboard`
+    *   **Description**: (Optional)
+    *   **Public/Private**: Public is easier (free).
+    *   **Initialize this repository with**: Leave ALL unchecked (No README, No .gitignore).
+    *   Click **Create repository**.
+
+2.  **Push your code**:
+    *   Copy the commands from the section **"…or push an existing repository from the command line"**.
+    *   Run them in your terminal (make sure you are in the project folder first!):
+    
+    ```bash
+    cd "c:\Users\pc\OneDrive\Desktop\Antigravity"
+    
+    git remote add origin https://github.com/YOUR_USERNAME/iot-dashboard.git
+    git branch -M main
+    git push -u origin main
+    ```
+    *(Replace `YOUR_USERNAME` with your actual GitHub username)*
+
+### Step 2: Deploy to Vercel
+1.  Go to [Vercel Dashboard](https://vercel.com/dashboard).
     *   Click **"Add New..."** -> **"Project"**.
     *   Select your GitHub repository and click **Import**.
 
